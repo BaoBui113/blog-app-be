@@ -1,0 +1,8 @@
+User (id, name, email, password, bio, avatar_url)
+Post (id, title, content, status, author_id, created_at, updated_at)
+Tag (id, name)
+Category (id, name)
+PostTag (post_id, tag_id)
+Comment (id, content, user_id, post_id, parent_id, created_at)
+Like (id, user_id, post_id)
+Bookmark (id, user_id, post_id)

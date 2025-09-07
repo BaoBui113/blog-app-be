@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: my-blog-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: my-blog-user
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: my-blog
+    ports:
+      - "5433:5432" # Local connect = localhost:5433
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: my-blog-app
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DB_HOST: postgres   
+      DB_PORT: 5432      
+      DB_USER: my-blog-user
+      DB_PASS: 123456
+      DB_NAME: my-blog
+    depends_on:
+      - postgres
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: npm run dev
+
+volumes:
+  postgres_data:
